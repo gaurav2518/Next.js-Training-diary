@@ -1049,3 +1049,47 @@ Initially, the deployed application failed because one required environment vari
 ### 🎯 Next Steps
 
 Tomorrow I'll begin building a small full-stack capstone feature for the **MetaCourt** project, applying routing, authentication, database access, Server Actions, and deployment concepts together in a realistic end-to-end workflow.
+
+---
+
+## 📅 Day 27 – Jul 31
+
+**🏷️ Training Day:** Day 27 of 28
+**📚 Topic:** Putting it Together – Starting a Small Capstone Feature (Case Submission Form)
+
+---
+
+### 🎯 Objective
+
+Start building a small, focused capstone feature for the MetaCourt project: creating a basic case submission form and saving the data using Next.js Server Actions and MongoDB.
+
+### 📌 Topics Covered
+
+- Setting up a dedicated route and layout for case creation under `app/cases/new`.
+- Creating a controlled form component for basic case details (title, category, description).
+- Defining a Zod schema to validate form inputs on both client and server sides.
+- Writing a Next.js Server Action to handle form submission and insert the record into MongoDB.
+- Displaying user feedback and redirecting on successful submission.
+
+### 💻 Hands-on / Practice
+
+I started working on a simple case submission flow for MetaCourt. I created the route `app/cases/new/page.tsx` with a clean form layout. I used React Hook Form and Zod to validate input fields such as case title, category, and a brief description. Then, I wrote a Server Action to handle the form data, connect to MongoDB using Mongoose, save the new case document, and redirect the user back to the main list.
+
+### 📖 Key Learnings
+
+- Writing Server Actions directly in the project makes handling form submissions much quicker than setting up dedicated API routes and writing client-side fetch calls.
+- Sharing the same Zod schema across client validation and the server action ensures consistent validation without code duplication.
+- Server Actions simplify redirection after form submission by using `redirect()` directly from `next/navigation`.
+- Keeping the form component as a client component while handling data persistence on the server creates a clean separation of concerns.
+
+### ⚡ Challenges Faced / Resolution
+
+Initially, the form threw an unhandled error when the database connection took too long to respond on the first request. I resolved this by adding a proper `try/catch` block inside the Server Action and returning an error state to display a friendly message on the form instead of letting the page crash.
+
+### 🎯 Next Steps
+
+Tomorrow I'll finish this feature by adding a simple case detail view (`/cases/[id]`), testing the complete flow, and doing a full review of what I learned over the month.
+
+
+
+
