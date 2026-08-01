@@ -1090,6 +1090,47 @@ Initially, the form threw an unhandled error when the database connection took t
 
 Tomorrow I'll finish this feature by adding a simple case detail view (`/cases/[id]`), testing the complete flow, and doing a full review of what I learned over the month.
 
+---
+
+## 📅 Day 28 – Aug 1
+
+**🏷️ Training Day:** Day 28 of 28
+**📚 Topic:** Wrap-up – Finishing the Capstone Feature, Month in Review, and Open Gaps
+
+---
+
+### 🎯 Objective
+
+Complete the case detail view, test the full create-and-view flow, review the overall progress made across the 28-day training program, and identify topics to continue practicing.
+
+### 📌 Topics Covered
+
+- Fetching and displaying dynamic case data using a server-rendered route (`app/cases/[id]/page.tsx`).
+- Adding simple loading and not-found states using `loading.tsx` and `not-found.tsx`.
+- Performing manual end-to-end testing of the case submission and viewing workflow.
+- Reviewing key Next.js concepts learned over the past month (App Router, Server Components, caching, Server Actions).
+- Identifying gaps and topics for ongoing practice beyond the training program.
+
+### 💻 Hands-on / Practice
+
+I completed the second half of the capstone feature by building the case view page at `app/cases/[id]/page.tsx`. It fetches the case document from MongoDB inside an async Server Component and renders the details. I added a basic `not-found.tsx` for invalid IDs and a simple skeleton loading state. After testing the full flow from creation to viewing, I spent time reviewing my daily notes from the past 28 days and wrote down a list of areas I want to practice more deeply.
+
+### 📖 Key Learnings
+
+- Seeing a feature work end-to-end—from form submission to database storage to server-rendered display—helped connect all the individual concepts I learned over the past month.
+- Server Components made fetching and rendering the detail page very clean since no client-side `useEffect` or loading spinners had to be managed manually.
+- The training gave me a solid working grasp of Next.js fundamentals and the App Router mental model, shifting me away from thinking purely in client-side React.
+- While the core concepts are clear, areas like advanced caching revalidation, middleware edge cases, and performance profiling need more hands-on practice in larger codebases.
+
+### ⚡ Challenges Faced / Resolution
+
+When navigating to the detail page right after submitting the form, the page occasionally showed stale data. Calling `revalidatePath('/cases')` inside the submission Server Action resolved the issue and ensured the latest list always renders.
+
+### 🎯 Next Steps
+
+With the 28-day self-training completed, I plan to continue practicing Next.js by adding authentication and more refined UI components to MetaCourt in my spare time.
+
+
 
 
 
