@@ -2,6 +2,25 @@
 
 ### One-Month Learning Log
 
+- **Trainee Name:** Gaurav Prashar
+- **Track:** Full-Stack Web Development (Next.js & TypeScript)
+- **Duration:** July 1, 2026 – August 1, 2026 (28 Training Days)
+- **Primary Project:** MetaCourt
+- **Status:** Completed
+
+---
+
+### 📊 Training Roadmap & Weekly Progress
+
+| Week | Days | Core Focus | Key Milestones Covered |
+| :--- | :--- | :--- | :--- |
+| **Week 1** | Days 1–7 | App Router & Rendering Models | File routing, layouts, RSC vs Client (`"use client"`), SSR/SSG/ISR, Static params |
+| **Week 2** | Days 8–14 | Backend Layer & Data Mutations | Route Handlers, Database connectivity, Server Actions, Forms & Zod validation |
+| **Week 3** | Days 15–21 | Styling, Auth & Architecture | Tailwind CSS, Auth.js/JWT, Route Middleware, Caching tiers, Asset optimization |
+| **Week 4** | Days 22–28 | Production, Testing & Capstone | Vitest/RTL unit testing, SEO/Metadata, Vercel deploy, MetaCourt capstone flow |
+
+---
+
 ## 📅 Day 1 – Jul 1
 
 **🏷️ Training Day:** Day 1 of 28
@@ -23,18 +42,18 @@ Understand what Next.js is, why it was created as a framework on top of React, a
 
 ### 💻 Hands-on / Practice
 
-I initialized a new Next.js project using `create-next-app`, explored the generated folder structure, customized the homepage with a simple introduction, added a reusable `Header` component, and created an `about` route to understand how file-based routing works.
+I initialized a new Next.js project using `npx create-next-app@latest next-training --typescript --tailwind --eslint --app`, explored the generated directory layout, customized the homepage (`app/page.tsx`) with a brief intro, added a reusable `Header` component in `components/Header.tsx`, and created a new route at `app/about/page.tsx` to verify file-based routing in the App Router.
 
 ### 📖 Key Learnings
 
-- I understood that Next.js is not a replacement for React but a framework that builds on React with production-ready features already integrated.
-- I noticed how much setup work is eliminated compared to configuring a React project from scratch.
-- The App Router structure felt organized, and I could quickly identify where pages, layouts, and static assets belong.
-- I realized that following the framework's conventions makes projects easier to scale and maintain.
+- Next.js is an opinionated framework that builds directly on top of React, bundling routing, compiler tooling, and server capabilities out of the box.
+- The amount of initial boilerplate eliminated compared to configuring a React + Webpack/Vite project manually is substantial.
+- The App Router structure is clean and predictable: page files define routes, layout files handle shared wrappers, and static assets stay organized under `public/`.
+- Adhering strictly to framework conventions simplifies maintenance and scales much better across a team.
 
 ### ⚡ Challenges Faced / Resolution
 
-Initially, I was confused by the `app` directory replacing the older `pages` approach in newer versions of Next.js. Reading the generated project files and experimenting with a new route clarified how the App Router works. I also spent a little time understanding the generated configuration files before modifying anything.
+Initially, I was confused by the `app` directory replacing the older `pages` directory approach. Inspecting the generated route files and testing a nested route clarified how folder-based route mapping works. I also reviewed `next.config.ts` and `tsconfig.json` to understand the default aliases (`@/*`).
 
 ### 🎯 Next Steps
 
@@ -156,7 +175,11 @@ I built a simple dashboard where the page and data display were implemented as S
 
 ### ⚡ Challenges Faced / Resolution
 
-I initially attempted to use `useState` inside a Server Component, which immediately produced an error. Moving the interactive logic into a dedicated Client Component marked with `"use client"` resolved the issue. I also learned to avoid adding the directive unnecessarily, as it increases the amount of JavaScript sent to the browser.
+I initially attempted to use `useState` directly inside a Server Component:
+```text
+Error: React Hook "useState" cannot be called in a Server Component. It only works in a Client Component but none of its parents are marked with "use client".
+```
+Moving the interactive search and theme logic into a dedicated Client Component marked with the `"use client"` directive resolved the issue immediately. I also learned to push client components down to the leaves of the tree to keep the client bundle size small.
 
 ### 🎯 Next Steps
 
@@ -716,7 +739,13 @@ I implemented middleware for a dashboard application where protected routes chec
 
 ### ⚡ Challenges Faced / Resolution
 
-Initially, my middleware executed on every request, including static assets, causing unnecessary processing. Configuring the `matcher` property restricted execution to only the required routes. I also encountered a redirect loop because authenticated and unauthenticated conditions overlapped, which I resolved by carefully ordering the redirect logic.
+Initially, my middleware ran on every request—including `_next/static` assets and public images—causing unnecessary overhead and latency. I resolved this by configuring an explicit `matcher` regex in `middleware.ts`:
+```typescript
+export const config = {
+  matcher: ['/dashboard/:path*', '/settings/:path*'],
+};
+```
+I also debugged an infinite redirect loop when accessing `/login` while unauthenticated by ensuring the authentication check verified pathname exclusions before redirecting.
 
 ### 🎯 Next Steps
 
@@ -918,7 +947,12 @@ I configured Vitest with React Testing Library and wrote unit tests for reusable
 
 ### ⚡ Challenges Faced / Resolution
 
-Initially, some tests failed because browser-specific APIs were unavailable in the test environment. Configuring the `jsdom` environment resolved the issue. I also encountered unreliable assertions when selecting elements by CSS classes, so I switched to accessible queries such as roles and labels, resulting in more stable and readable tests.
+Initially, running tests threw a runtime DOM error:
+```text
+ReferenceError: document is not defined
+  at render (node_modules/@testing-library/react/dist/pure.js)
+```
+Configuring `environment: 'jsdom'` in `vitest.config.ts` resolved the issue immediately. I also stopped querying elements by fragile CSS class selectors and switched to accessible roles (`screen.getByRole('button', { name: /submit/i })`), which produced significantly more robust assertions.
 
 ### 🎯 Next Steps
 
@@ -1128,7 +1162,7 @@ When navigating to the detail page right after submitting the form, the page occ
 
 ### 🎯 Next Steps
 
-With the 28-day self-training completed, I plan to continue practicing Next.js by adding authentication and more refined UI components to MetaCourt in my spare time.
+With the 28-day self-training completed, I plan to continue applying these Next.js skills directly to the MetaCourt project—improving the core case and complaint data models, optimizing database queries, and refining the user interface.
 
 
 
