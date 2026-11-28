@@ -2,11 +2,9 @@
 
 ### One-Month Learning Log
 
-- **Trainee Name:** Gaurav Prashar
-- **Track:** Full-Stack Web Development (Next.js & TypeScript)
+- **Track:** Next.js
 - **Duration:** July 1, 2026 – August 1, 2026 (28 Training Days)
 - **Primary Project:** MetaCourt
-- **Status:** Completed
 
 ---
 
